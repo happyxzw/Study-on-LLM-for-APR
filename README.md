@@ -9,8 +9,8 @@ An empirical study of how model capability, repair strategy, and fault type affe
 ```bash
 conda config --add channels conda-forge
 conda config --set channel_priority strict
-conda create -n repair python=3.10 -y
-conda activate repair
+conda create -n coderepair python=3.10 -y
+conda activate coderepair
 
 # PyTorch (GPU)
 conda install pytorch==2.1.0 torchvision==0.16.0 torchaudio==2.1.0 pytorch-cuda=12.1 -c pytorch -c nvidia
@@ -88,6 +88,7 @@ GPT-based models are accessed through the OpenAI API.
 | Model | Path | Used For |
 |-------|------|----------|
 | GPT-4o (API) | `$OPENAI_API_KEY` | All strategies |
+| GPT-4o-mini (API) | `$OPENAI_API_KEY` | All strategies |
 | CodeLlama-Instruct-7b | `models/CodeLlama-Instruct-7b` | Local inference |
 | DeepSeek-Coder-6.7b | `models/deepseekcoder-6.7b` | Local inference |
 | DeepSeek-Coder-1.3b | `models/deepseekcoder-1.3b` | Local inference |
@@ -107,7 +108,7 @@ Edit `src/run_all_scripts.sh` and set the following variables at the top:
 ```bash
 model_type="gpt-4o"                   # gpt-4o, CodeLlama-Instruct-7b, deepseekcoder-6.7b
 enhance_methods="zero-shot"           # zero-shot, few-shot, rag, cot
-use_bug_type="false"                  # set to "true" to include bug type in the prompt
+use_bug_type=False                  # set to "true" to include bug type in the prompt
 benchmark_names=("quixbugs_c1" "humaneval-java_c1" "defects4j_c1")   # c1 by default
 ```
 
@@ -131,21 +132,21 @@ benchmark data ──→ patch generation ──→ patch validation ──→ a
 
 ### Step 1: Patch Generation
 
-- **Zero-shot / Few-shot**: `src/inference_and_validation/generate_patch.py`
-- **RAG / COT**: `src/inference_and_validation/rag.py`
+- **Zero-shot / Few-shot**: `src/generate_patch.py`
+- **RAG / COT**: `src/rag.py`
 
 Supports: `zero-shot`, `few-shot`, `rag`, `cot`
 
 ### Step 2: Patch Validation
 
-`src/inference_and_validation/patch_validation.py` dispatches to:
+`src/patch_validation.py` dispatches to:
 - `defects4j_patch_validate.py`
 - `humaneval_patch_validate.py`
 - `quixbugs_patch_validate.py`
 
 ### Step 3: Analysis
 
-`src/analysers/analyse_benchmark.py` computes repair rates per bug category.
+`srcanalyse_benchmark.py` computes repair rates per bug category.
 
 ## Project Structure
 
@@ -176,18 +177,16 @@ Dissecting-LLM-APR/
 │   └── results/                  # Generated outputs + validation results
 ├── src/
 │   ├── run_all_scripts.sh        # One-click pipeline
-│   ├── analysers/
-│   │   └── analyse_benchmark.py
-│   └── inference_and_validation/
-│       ├── generate_patch.py     # Zero-shot / Few-shot generation
-│       ├── rag.py                # RAG / COT generation
-│       ├── patch_validation.py   # Validation dispatcher
-│       ├── apr_utils.py          # Shared utilities
-│       ├── validation_utils.py   # Test output parsing
-│       ├── result_look.py        # pass@k computation
-│       ├── defects4j_patch_validate.py
-│       ├── humaneval_patch_validate.py
-│       └── quixbugs_patch_validate.py
+│   ├── analyse_benchmark.py 
+│   ├── generate_patch.py     # Zero-shot / Few-shot generation
+│   ├── rag.py                # RAG / COT generation
+│   ├── patch_validation.py   # Validation dispatcher
+│   ├── apr_utils.py          # Shared utilities
+│   ├── validation_utils.py   # Test output parsing
+│   ├── result_look.py        # pass@k computation
+│   ├── defects4j_patch_validate.py
+│   ├── humaneval_patch_validate.py
+│   └── quixbugs_patch_validate.py
 ├── models/                       # Model checkpoints (not tracked)
 └── jasper/                       # Jasper Java parser library
 ```
