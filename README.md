@@ -9,8 +9,8 @@ An empirical study of how model capability, repair strategy, and fault type affe
 ```bash
 conda config --add channels conda-forge
 conda config --set channel_priority strict
-conda create -n coderepair python=3.10 -y
-conda activate coderepair
+conda create -n repair python=3.10 -y
+conda activate repair
 
 # PyTorch (GPU)
 conda install pytorch==2.1.0 torchvision==0.16.0 torchaudio==2.1.0 pytorch-cuda=12.1 -c pytorch -c nvidia
@@ -85,13 +85,12 @@ mkdir -p datasets/defects4j/proj
 For local inference, place the required model checkpoints under `models/`.
 GPT-based models are accessed through the OpenAI API.
 
-| Model | Local Path | Download |
-|-------|------------|----------|
-| GPT-4o (API) | `$OPENAI_API_KEY` | OpenAI API |
-| CodeLlama-Instruct-7b | `models/CodeLlama-Instruct-7b` | https://huggingface.co/codellama/CodeLlama-7b-Instruct-hf |
-| DeepSeek-Coder-6.7b | `models/deepseekcoder-6.7b` | https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-base |
-| DeepSeek-Coder-1.3b | `models/deepseekcoder-1.3b` | https://huggingface.co/deepseek-ai/deepseek-coder-1.3b-base |
-| UnixCoder-base | `models/unixcoder-base` | https://huggingface.co/microsoft/unixcoder-base |
+| Model | Path | Used For |
+|-------|------|----------|
+| GPT-4o (API) | `$OPENAI_API_KEY` | All strategies |
+| CodeLlama-Instruct-7b | `models/CodeLlama-Instruct-7b` | Local inference |
+| DeepSeek-Coder-6.7b | `models/deepseekcoder-6.7b` | Local inference |
+| DeepSeek-Coder-1.3b | `models/deepseekcoder-1.3b` | Local inference |
 
 ### Environment Variables
 
@@ -196,7 +195,7 @@ Dissecting-LLM-APR/
 
 ## Supported Benchmarks
 
-| Benchmark | c1 (original) | c2 (buggy_line) |
+| Benchmark | c1 (original) | c2 (expanded context) |
 |-----------|:---:|:---:|
 | QuixBugs (Java) | `quixbugs_c1` | `quixbugs_c2` |
 | HumanEval-Java | `humaneval-java_c1` | `humaneval-java_c2` |
