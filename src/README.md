@@ -23,7 +23,7 @@ run_all_scripts.sh
 │   ├── validation_utils.py
 │   └── result_look.py
 │
-└── ../analysers/analyse_benchmark.py  # repair rate analysis
+└── ../analyse_benchmark.py  # repair rate analysis
 ```
 
 ## Files
